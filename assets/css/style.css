@@ -1,0 +1,227 @@
+/* assets/css/style.css */
+
+:root {
+    /* Theme Colors */
+    --primary-gradient: linear-gradient(135deg, #005c97 0%, #363795 100%); /* DP World Blue-ish Gradient */
+    --secondary-color: #1a1a1a; /* Dark Black */
+    --accent-color: #00A1E4; /* Cyan/Blue accent */
+    --white: #ffffff;
+    --text-color: #333333;
+    --bg-light: #f4f6f9;
+    
+    /* DP World Specific Branding Colors if needed */
+    --dp-dark-blue: #0f1626;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* SweetAlert Logout Confirmation */
+.logout-confirm-popup {
+    border-radius: 18px !important;
+    padding: 2.75rem 2.15rem 2.25rem !important;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important;
+}
+
+.logout-confirm-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.logout-confirm-icon-circle {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #0f172a;
+    background: #f8fafc;
+    color: #2563eb;
+    font-size: 32px;
+}
+
+.logout-confirm-title {
+    font-size: 1.7rem !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    margin-top: 0.35rem !important;
+}
+
+.logout-confirm-text,
+.logout-confirm-description {
+    color: #4b5563 !important;
+    font-size: 1rem !important;
+    margin-top: 0.85rem !important;
+}
+
+.logout-confirm-btn,
+.logout-cancel-btn {
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 1.85rem !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.logout-confirm-btn {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    box-shadow: 0 16px 30px rgba(239, 68, 68, 0.25) !important;
+}
+
+.logout-confirm-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 20px 38px rgba(239, 68, 68, 0.28) !important;
+}
+
+.logout-cancel-btn {
+    background: #e5e7eb !important;
+    color: #6b7280 !important;
+}
+
+.logout-cancel-btn:hover {
+    transform: translateY(-1px) !important;
+    background: #d1d5db !important;
+}
+
+.logout-confirm-popup .swal2-close,
+.logout-confirm-close {
+    color: #b0b8c5 !important;
+    transition: color 0.2s ease;
+}
+
+.logout-confirm-popup .swal2-close:hover,
+.logout-confirm-close:hover {
+    color: #111827 !important;
+}
+
+@media (max-width: 575px) {
+    .logout-confirm-popup {
+        padding: 2.25rem 1.7rem 2rem !important;
+    }
+
+    .logout-confirm-btn,
+    .logout-cancel-btn {
+        width: 100% !important;
+        margin: 0.25rem 0 !important;
+    }
+}
+
+/* Splash Page Styles */
+.splash-container {
+    height: 100vh;
+    width: 100%;
+    background: var(--primary-gradient);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-container {
+    animation: fadeInDown 1.5s ease-out;
+    text-align: center;
+    z-index: 10;
+}
+
+.logo-container h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo-container p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.loader {
+    margin-top: 3rem;
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--white);
+    animation: spin 1s ease-in-out infinite;
+}
+
+/* Modern Background Shapes */
+.shape {
+    position: absolute;
+    filter: blur(50px);
+    z-index: 1;
+    opacity: 0.4;
+}
+
+.shape-1 {
+    top: -10%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: #00A1E4;
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.shape-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: #363795;
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Utilities */
+.btn-custom {
+    background: var(--primary-gradient);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    color: var(--white);
+}

@@ -1,0 +1,8 @@
+vendor/
+node_modules/
+uploads/
+.env
+*.zip
+CPannel Credentials.txt
+database/
+config/db.php
